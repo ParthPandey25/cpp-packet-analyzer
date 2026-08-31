@@ -1,0 +1,13 @@
+# Build directories
+build/
+bin/
+obj/
+*.exe
+*.o
+*.a
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
