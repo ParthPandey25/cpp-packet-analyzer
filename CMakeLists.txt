@@ -10,3 +10,8 @@ add_executable(packet_analyzer
     src/main.cpp
     src/packet_parser.cpp
 )
+
+add_executable(pcap_benchmark
+    src/pcap_replay_benchmark.cpp
+    src/packet_parser.cpp
+)
