@@ -11,6 +11,13 @@
 
 ## ✨ Features & Architecture
 
+```mermaid
+flowchart LR
+    A["Binary PCAP / Live NIC<br/>(100k+ Packets)"] --> B["Zero-Copy L2/L3/L4 Parser<br/>(Ethernet · IPv4/6 · TCP/UDP/ICMP)"]
+    B --> C["Lock-Free Counters<br/>(std::atomic&lt;uint64_t&gt;)"]
+    C --> D["CLI Telemetry<br/>(PPS · Mbps · Protocol Split)"]
+```
+
 - **Zero-Copy Protocol Header Extraction**: Directly maps byte offsets to C++ packed structs (`EthernetHeader`, `IPv4Header`, `TCPHeader`, `UDPHeader`) with endianness byte-swapping.
 - **Lock-Free Atomic Statistics**: Uses `std::atomic<uint64_t>` counters for total packets, byte volume, and protocol distributions to eliminate mutex lock contention under high-speed replay.
 - **Microsecond Benchmarking Engine**: Computes exact duration, Packets Per Second (PPS), and bandwidth (Mbps).
@@ -75,7 +82,13 @@ cpp-packet-analyzer/
 
 ## 🚀 Building & Running
 
-### 1. Build Binaries
+### Quick Run (Docker)
+```bash
+docker build -t packet-analyzer .
+docker run --rm packet-analyzer
+```
+
+### 1. Native Build (CMake)
 
 ```bash
 git clone https://github.com/ParthPandey25/cpp-packet-analyzer.git
